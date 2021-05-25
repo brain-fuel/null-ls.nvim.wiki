@@ -36,3 +36,5 @@ null_ls.setup {sources = {prettier}}
 ## Diagnostics
 
 - [write-good](https://github.com/btford/write-good)
+
+- [markdownlint](https://github.com/DavidAnson/markdownlint) via [markdownlint-cli](https://github.com/igorshubovych/markdownlint-cli)
