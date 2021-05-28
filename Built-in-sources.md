@@ -9,16 +9,20 @@ local sources = {null_ls.builtins.formatting.prettier}
 null_ls.setup {sources = sources}
 ```
 
-## Modifying filetypes
+## Modifying built-ins
 
 ```lua
 local null_ls = require("null-ls")
 
-local prettier = null_ls.builtins.formatting.prettier
--- see the relevant built-ins file to see default filetypes
-prettier.filetypes = {"html", "json", "yaml", "markdown"}
+-- builtins have access to a with() method to override defaults
+local sources = {
+    null_ls.builtins.formatting.prettier.with(
+        {filetypes = {"html", "json", "yaml", "markdown"}}),
 
-null_ls.setup {sources = {prettier}}
+    null_ls.builtins.formatting.lua_format.with({timeout = 5000})
+}
+
+null_ls.setup {sources = sources}
 ```
 
 # Available built-in sources
