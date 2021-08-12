@@ -1,6 +1,6 @@
 # [fzf-lua](https://github.com/ibhagwan/fzf-lua)
 
-By default, makes LSP requests asynchronously within an FZF popup, which causes issues for null-ls. Can be made to work with the following config option:
+By default, fzf-lua makes LSP requests asynchronously within an FZF popup, which causes issues for null-ls. It works perfectly with the following config option:
 
 ```lua
 require("fzf-lua").setup({
