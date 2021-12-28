@@ -41,7 +41,6 @@ null_ls.builtins.formatting.rustfmt.with({
     vim.loop.fs_close(fd)
     for _, line in ipairs(vim.split(data, "\n")) do
       local edition = line:match([[^edition%s*=%s*%"(%d+)%"]])
-      -- regex maybe wrong.
       if edition then
         return { "--edition=" .. edition }
       end
