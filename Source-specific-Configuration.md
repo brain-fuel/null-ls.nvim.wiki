@@ -47,6 +47,7 @@ null_ls.builtins.formatting.rustfmt.with({
 ```lua
 null_ls.builtins.formatting.rustfmt.with({
     extra_args = function(params)
+        local Path = require("plenary.path")
         local cargo_toml = Path:new(params.root .. "/" .. "Cargo.toml")
 
         if cargo_toml:exists() and cargo_toml:is_file() then
