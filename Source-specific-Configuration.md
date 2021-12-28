@@ -2,6 +2,22 @@ This page documents extended / advanced configurations for specific sources.
 
 The configurations here are user-maintained and not guaranteed to work. If something is broken, fix it! If something is missing, add it!
 
+# HTML 
+
+## djhtml 
+### set tabwidth from buffer shiftwidth 
+Helpful when you have projects with different tabwidth in HTML, often in combination with `.editorconfig`. 
+```lua
+null_ls.builtins.formatting.djhtml.with({
+    extra_args = function(params)
+        return {
+            "--tabwidth",
+            vim.api.nvim_buf_get_option(params.bufnr, "shiftwidth"),
+        }
+    end,
+}),
+```
+
 # Rust
 
 ## rustfmt
