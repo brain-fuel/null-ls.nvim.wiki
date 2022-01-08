@@ -49,9 +49,13 @@ null_ls.setup({
     sources = ...,
     on_attach = function(client, bufnr)
         if client.supports_method("textDocument/formatting") then
-            -- IMPORTANT: if you're using the same on_attach for multiple clients,
-            -- make sure to wrap this in an augroup to prevent duplicate autocmds
-            vim.cmd([[autocmd BufWritePost <buffer> lua formatting(vim.fn.expand("<abuf>"))]])
+            -- wrap in an augroup to prevent duplicate formatting
+            vim.cmd([[
+            augroup LspFormatting
+                autocmd! * <buffer>
+                autocmd BufWritePost <buffer> lua formatting()
+            augroup END
+            ]])
         end
     end,
 })
