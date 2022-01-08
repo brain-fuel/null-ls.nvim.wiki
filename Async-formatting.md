@@ -31,11 +31,15 @@ _G.formatting = function(bufnr)
                 return
             end
 
-            -- don't apply results if buffer has been modified
-            if res and not vim.api.nvim_buf_get_option(bufnr, "modified") then
+            -- don't apply results if buffer is unloaded or has been modified
+            if not vim.api.nvim_buf_is_loaded(bufnr) or vim.api.nvim_buf_get_option(bufnr, "modified") then
+                return
+            end
+
+            if res then
                 vim.lsp.util.apply_text_edits(res, bufnr)
                 vim.api.nvim_buf_call(bufnr, function()
-                    vim.cmd("noautocmd update")
+                    vim.cmd("silent noautocmd update")
                 end)
             end
         end
