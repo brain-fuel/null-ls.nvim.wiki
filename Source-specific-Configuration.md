@@ -39,7 +39,7 @@ edition = "2021"
 ```lua
 null_ls.builtins.formatting.rustfmt.with({
   extra_args = { "--edition=2021" }
-}
+})
 ```
 
 3. read from `Cargo.toml`.
