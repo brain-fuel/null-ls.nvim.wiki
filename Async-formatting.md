@@ -49,7 +49,7 @@ null_ls.setup({
     sources = ...,
     on_attach = function(client, bufnr)
         if client.supports_method("textDocument/formatting") then
-            -- wrap in an augroup to prevent duplicate formatting
+            -- wrap in an augroup to prevent duplicate autocmds
             vim.cmd([[
             augroup LspFormatting
                 autocmd! * <buffer>
