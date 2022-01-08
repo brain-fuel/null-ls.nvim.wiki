@@ -1,6 +1,6 @@
 # Caveats (please read!)
 
-Async formatting works by sending an asynchronous formatting request, then applying and writing results once they're received. This lets you move the cursor, scroll, and otherwise interact with the window while waiting for results, which can make formatting *seem* more responsive (but doesn't actually speed it up).
+Async formatting works by sending a formatting request, then applying and writing results once they're received. This lets you move the cursor, scroll, and otherwise interact with the window while waiting for results, which can make formatting *seem* more responsive (but doesn't actually speed it up).
 
 The async formatting implementation here comes with the following caveats:
 
