@@ -51,7 +51,7 @@ local null_ls = require("null-ls")
 null_ls.setup({
     -- add your sources / config options here
     sources = ...,
-    on_attach = function(client)
+    on_attach = function(client, bufnr)
         if client.supports_method("textDocument/formatting") then
             -- wrap in an augroup to prevent duplicate autocmds
             vim.cmd([[
