@@ -57,7 +57,7 @@ null_ls.setup({
             vim.cmd([[
             augroup LspFormatting
                 autocmd! * <buffer>
-                autocmd BufWritePost <buffer> lua formatting()
+                autocmd BufWritePost <buffer> lua formatting(vim.fn.expand("<abuf>")
             augroup END
             ]])
         end
