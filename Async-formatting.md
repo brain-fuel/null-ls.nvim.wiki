@@ -51,13 +51,13 @@ local null_ls = require("null-ls")
 null_ls.setup({
     -- add your sources / config options here
     sources = ...,
-    on_attach = function(client, bufnr)
+    on_attach = function(client)
         if client.supports_method("textDocument/formatting") then
             -- wrap in an augroup to prevent duplicate autocmds
             vim.cmd([[
             augroup LspFormatting
                 autocmd! * <buffer>
-                autocmd BufWritePost <buffer> lua formatting(vim.fn.expand("<abuf>")
+                autocmd BufWritePost <buffer> lua formatting(vim.fn.expand("<abuf>"))
             augroup END
             ]])
         end
