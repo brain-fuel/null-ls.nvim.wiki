@@ -18,6 +18,22 @@ null_ls.builtins.formatting.djhtml.with({
 }),
 ```
 
+# Python
+
+## pydocstyle
+
+The `pydocstyle` config discovery ignores the CWD and searches configuration starting at the file location. Since null-ls has to use a temporary file to call `pydocstyle` it won't find the project configuration.
+
+A workaround is to pass the config-filename to use:
+
+```lua
+local sources = {
+  null_ls.builtins.diagnostics.pydocstyle.with({
+    extra_args = { "--config=$ROOT/setup.cfg" }
+  }),
+}
+```
+
 # Rust
 
 ## rustfmt
