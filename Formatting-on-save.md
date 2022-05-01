@@ -2,19 +2,22 @@
 
 This is the most reliable way to format on save, since it blocks Neovim until results are applied (or the source times out).
 
-## Neovim 0.7 and below
+## Code
 
 ```lua
+local augroup = vim.api.nvim_create_augroup("LspFormatting", {})
+
 require("null-ls").setup({
     -- you can reuse a shared lspconfig on_attach callback here
-    on_attach = function(client)
-        if client.resolved_capabilities.document_formatting then
-            vim.cmd([[
-            augroup LspFormatting
-                autocmd! * <buffer>
-                autocmd BufWritePre <buffer> lua vim.lsp.buf.formatting_sync()
-            augroup END
-            ]])
+    on_attach = function(client, bufnr)
+        if client.supports_method("textDocument/formatting") then
+            vim.api.nvim_clear_autocmds({ group = augroup, buffer = bufnr })
+            vim.api.nvim_create_autocmd("BufWritePre", {
+                group = augroup,
+                buffer = bufnr,
+                -- on 0.8, you should use vim.lsp.buf.format instead
+                callback = vim.lsp.buf.formatting_sync,
+            })
         end
     end,
 })
@@ -40,8 +43,8 @@ The most reliable way to format files on save is to use a sync formatting method
 **NOTE**: This snippet is not part of null-ls. If it doesn't work for you, please open a discussion (not an issue). If you want to solve a bug or improve its behavior, feel free to edit this page.
 
 ```lua
-_G.formatting = function(bufnr)
-    bufnr = tonumber(bufnr) or vim.api.nvim_get_current_buf()
+local async_formatting = function(bufnr)
+    bufnr = bufnr or vim.api.nvim_get_current_buf()
 
     vim.lsp.buf_request(
         bufnr,
@@ -77,13 +80,14 @@ null_ls.setup({
     sources = ...,
     on_attach = function(client, bufnr)
         if client.supports_method("textDocument/formatting") then
-            -- wrap in an augroup to prevent duplicate autocmds
-            vim.cmd([[
-            augroup LspFormatting
-                autocmd! * <buffer>
-                autocmd BufWritePost <buffer> lua formatting(vim.fn.expand("<abuf>"))
-            augroup END
-            ]])
+            vim.api.nvim_clear_autocmds({ group = augroup, buffer = bufnr })
+            vim.api.nvim_create_autocmd("BufWritePost", {
+                group = augroup,
+                buffer = bufnr,
+                callback = function(bufnr)
+                    async_formatting(bufnr)
+                end,
+            })
         end
     end,
 })
