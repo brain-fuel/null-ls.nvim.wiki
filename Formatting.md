@@ -1,4 +1,6 @@
-# Caveats (please read!)
+# Async Formatting
+
+## Caveats (please read!)
 
 Async formatting works by sending a formatting request, then applying and writing results once they're received. This lets you move the cursor, scroll, and otherwise interact with the window while waiting for results, which can make formatting *seem* more responsive (but doesn't actually speed it up).
 
@@ -10,9 +12,9 @@ The async formatting implementation here comes with the following caveats:
 
 - `:wq` will **not** format the file before quitting.
 
-The most reliable way to format files on save is to use `vim.lsp.buf.formatting_sync()`, as described in [the README](https://github.com/jose-elias-alvarez/null-ls.nvim#how-do-i-format-files-on-save).
+The most reliable way to format files on save is to use a sync formatting method, as described above.
 
-# Code
+## Code
 **NOTE**: This snippet is not part of null-ls. If it doesn't work for you, please open a discussion (not an issue). If you want to solve a bug or improve its behavior, feel free to edit this page.
 
 ```lua
