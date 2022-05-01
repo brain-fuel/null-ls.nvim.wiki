@@ -1,3 +1,25 @@
+# Sync Formatting
+
+This is the most reliable way to format on save, since it blocks Neovim until results are applied (or the source times out).
+
+## Neovim 0.7 and below
+
+```lua
+require("null-ls").setup({
+    -- you can reuse a shared lspconfig on_attach callback here
+    on_attach = function(client)
+        if client.resolved_capabilities.document_formatting then
+            vim.cmd([[
+            augroup LspFormatting
+                autocmd! * <buffer>
+                autocmd BufWritePre <buffer> lua vim.lsp.buf.formatting_sync()
+            augroup END
+            ]])
+        end
+    end,
+})
+```
+
 # Async Formatting
 
 ## Caveats (please read!)
