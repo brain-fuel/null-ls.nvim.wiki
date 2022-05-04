@@ -6,7 +6,6 @@ This is the most reliable way to format on save, since it blocks Neovim until re
 
 ```lua
 local augroup = vim.api.nvim_create_augroup("LspFormatting", {})
-
 require("null-ls").setup({
     -- you can reuse a shared lspconfig on_attach callback here
     on_attach = function(client, bufnr)
@@ -15,8 +14,10 @@ require("null-ls").setup({
             vim.api.nvim_create_autocmd("BufWritePre", {
                 group = augroup,
                 buffer = bufnr,
-                -- on 0.8, you should use vim.lsp.buf.format instead
-                callback = vim.lsp.buf.formatting_sync,
+                callback = function()
+                    -- on 0.8, you should use vim.lsp.buf.format({ bufnr = bufnr }) instead
+                    vim.lsp.buf.formatting_sync()
+                end,
             })
         end
     end,
