@@ -3,8 +3,6 @@
 The recommended approach is to use the new `vim.lsp.buf.format` API, which makes it easy to filter out servers you don't want to use for formatting:
 
 ```lua
-
-
 local lsp_formatting = function(bufnr)
     vim.lsp.buf.format({
         filter = function(clients)
@@ -17,6 +15,7 @@ local lsp_formatting = function(bufnr)
     })
 end
 
+-- if you want to set up formatting on save, you can use this as a callback
 local augroup = vim.api.nvim_create_augroup("LspFormatting", {})
 
 -- add to your shared on_attach callback
