@@ -66,7 +66,6 @@ local async_formatting = function(bufnr)
 
             if res then
                 local client = vim.lsp.get_client_by_id(ctx.client_id)
-                -- need to specify offset encoding
                 vim.lsp.util.apply_text_edits(res, bufnr, client and client.offset_encoding or "utf-16")
                 vim.api.nvim_buf_call(bufnr, function()
                     vim.cmd("silent noautocmd update")
