@@ -51,7 +51,7 @@ local async_formatting = function(bufnr)
         bufnr,
         "textDocument/formatting",
         { textDocument = { uri = vim.uri_from_bufnr(bufnr) } },
-        function(err, res)
+        function(err, res, ctx)
             if err then
                 local err_msg = type(err) == "string" and err or err.message
                 -- you can modify the log message / level (or ignore it completely)
@@ -65,7 +65,9 @@ local async_formatting = function(bufnr)
             end
 
             if res then
-                vim.lsp.util.apply_text_edits(res, bufnr)
+                local client = vim.lsp.get_client_by_id(ctx.client_id)
+                -- need to specify offset encoding
+                vim.lsp.util.apply_text_edits(res, bufnr, client and client.offset_encoding or "utf-16")
                 vim.api.nvim_buf_call(bufnr, function()
                     vim.cmd("silent noautocmd update")
                 end)
@@ -76,16 +78,19 @@ end
 
 local null_ls = require("null-ls")
 
+local augroup = vim.api.nvim_create_augroup("LspFormatting", {})
+
 null_ls.setup({
     -- add your sources / config options here
     sources = ...,
+    debug = false,
     on_attach = function(client, bufnr)
         if client.supports_method("textDocument/formatting") then
             vim.api.nvim_clear_autocmds({ group = augroup, buffer = bufnr })
             vim.api.nvim_create_autocmd("BufWritePost", {
                 group = augroup,
                 buffer = bufnr,
-                callback = function(bufnr)
+                callback = function()
                     async_formatting(bufnr)
                 end,
             })
