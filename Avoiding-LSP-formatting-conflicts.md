@@ -33,6 +33,18 @@ local on_attach = function(client, bufnr)
 end
 ```
 
+Another way is to block `tsserver` formatting capabilities in the same `on_attach` callback:
+
+```lua
+local on_attach = function(client, bufnr)
+    if client.name == "tsserver" then                                                                                                   
+        client.server_capabilities.document_formatting = false -- 0.7 and earlier
+        client.server_capabilities.documentFormattingProvider = false -- 0.8 and hopefully later
+    end
+    -- rest of the initialization
+end
+```
+
 # Neovim 0.7 and earlier
 
 If a buffer is attached to more than one language server with formatting capabilities, Neovim's default formatting handler will ask you which server you want to use whenever you run `vim.lsp.buf.formatting()` or `vim.lsp.buf.formatting_sync()`. If you only want to use null-ls formatting, [you need to enable formatting only for the language server you choose to](https://github.com/neovim/nvim-lspconfig/wiki/Multiple-language-servers-FAQ#i-see-multiple-formatting-options-and-i-want-a-single-server-to-format-how-do-i-do-this). 
