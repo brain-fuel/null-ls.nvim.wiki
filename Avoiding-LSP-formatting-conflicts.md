@@ -33,7 +33,7 @@ local on_attach = function(client, bufnr)
 end
 ```
 
-Another way is to block `tsserver` formatting capabilities in the same `on_attach` callback:
+Another way is to block a client's formatting capabilities in your `on_attach` callback. This approach is not recommended versus the other approaches mentioned here:
 
 ```lua
 local on_attach = function(client, bufnr)
