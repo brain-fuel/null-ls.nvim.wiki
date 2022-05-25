@@ -1,15 +1,13 @@
 # Neovim 0.8
 
-The recommended approach is to use the new `vim.lsp.buf.format` API, which makes it easy to filter out servers you don't want to use for formatting:
+The recommended approach is to use the new `vim.lsp.buf.format` API, which makes it easy to select which server you want to use for formatting:
 
 ```lua
 local lsp_formatting = function(bufnr)
     vim.lsp.buf.format({
-        filter = function(clients)
-            -- filter out clients that you don't want to use
-            return vim.tbl_filter(function(client)
-                return client.name ~= "tsserver"
-            end, clients)
+        filter = function(client)
+            -- apply whatever logic you want (in this example, we'll only use null-ls)
+            return client.name == "null-ls"
         end,
         bufnr = bufnr,
     })
@@ -39,7 +37,7 @@ Another way is to block a client's formatting capabilities in your `on_attach` c
 local on_attach = function(client, bufnr)
     if client.name == "tsserver" then                                                                                                   
         client.server_capabilities.document_formatting = false -- 0.7 and earlier
-        client.server_capabilities.documentFormattingProvider = false -- 0.8 and hopefully later
+        client.server_capabilities.documentFormattingProvider = false -- 0.8 and later
     end
     -- rest of the initialization
 end
