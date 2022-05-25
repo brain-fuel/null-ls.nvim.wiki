@@ -98,19 +98,16 @@ null_ls.setup({
 })
 ```
 
-# Filtering formatting clients
+# Choosing a client for formatting
 
-On neovim v0.8+, when calling `vim.lsp.buf.format` as done in the examples above, you may want to filter the available formatters so that only null-ls formatters are applied,
+On Neovim v0.8+, when calling `vim.lsp.buf.format` as done in the examples above, you may want to filter the available formatters so that only null-ls receives the formatting request:
 
 ```lua
 local callback = function()
     vim.lsp.buf.format({
         bufnr = bufnr,
-        filter = function(clients)
-            return vim.tbl_filter(
-                function(client) return client.name == "null-ls" end,
-                clients
-            )
+        filter = function(client)
+            return client.name == "null-ls"
         end
     })
 end,
