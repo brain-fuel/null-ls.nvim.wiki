@@ -114,3 +114,7 @@ end,
 ```
 
 Otherwise, when calling `vim.lsp.buf.format`, other formatters from other clients attached to the buffer may attempt to perform a format.
+
+# Plugins
+
+- [lsp-format.nvim](https://github.com/lukas-reineke/lsp-format.nvim): sets up async formatting on save in a single line
