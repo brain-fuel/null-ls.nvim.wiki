@@ -10,3 +10,7 @@ require("fzf-lua").setup({
     },
 })
 ```
+
+# [auto-save.nvim](https://github.com/Pocco81/auto-save.nvim)
+
+See [this comment](https://github.com/jose-elias-alvarez/null-ls.nvim/issues/879#issuecomment-1133925084). 
