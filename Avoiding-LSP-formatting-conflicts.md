@@ -36,7 +36,7 @@ Another way is to block a client's formatting capabilities in your `on_attach` c
 ```lua
 local on_attach = function(client, bufnr)
     if client.name == "tsserver" then                                                                                                   
-        client.server_capabilities.document_formatting = false -- 0.7 and earlier
+        client.resolved_capabilities.document_formatting = false -- 0.7 and earlier
         client.server_capabilities.documentFormattingProvider = false -- 0.8 and later
     end
     -- rest of the initialization
