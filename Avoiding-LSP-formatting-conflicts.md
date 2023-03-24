@@ -58,9 +58,8 @@ This means `formatexpr` will be set whenever null-ls attaches to the buffer, whe
 A [workaround, provided by @Furkanzmc](https://github.com/jose-elias-alvarez/null-ls.nvim/issues/1131#issuecomment-1273843531), sets `formatexpr` appropriately depending on the available null-ls sources:
 
 ```lua
-
-local function is_null_ls_formatting_enabed(bufnr)
-    local file_type = api.nvim_buf_get_option(bufnr, "filetype")
+local function is_null_ls_formatting_enabled(bufnr)
+    local file_type = vim.api.nvim_buf_get_option(bufnr, "filetype")
     local generators = require("null-ls.generators").get_available(
         file_type,
         require("null-ls.methods").internal.FORMATTING
@@ -68,16 +67,14 @@ local function is_null_ls_formatting_enabed(bufnr)
     return #generators > 0
 end
 
--- In a function that's called in on_attach
-
 function on_attach(client, bufnr)
-    if server_capabilities.documentFormattingProvider then
+    if client.server_capabilities.documentFormattingProvider then
         if
-            client.name == "null-ls" and is_null_ls_formatting_enabed(bufnr)
+            client.name == "null-ls" and is_null_ls_formatting_enabled(bufnr)
             or client.name ~= "null-ls"
         then
             vim.bo[bufnr].formatexpr = "v:lua.vim.lsp.formatexpr()"
-            map("n", "<leader>gq", "<cmd>lua vim.lsp.buf.format({ async = true })<CR>", opts)
+            vim.keymap.set("n", "<leader>gq", "<cmd>lua vim.lsp.buf.format({ async = true })<CR>", opts)
         else
             vim.bo[bufnr].formatexpr = nil
         end
